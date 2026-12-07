@@ -1,0 +1,14 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/cyberadvisor}
+    username: ${DB_USER:cyber}
+    password: ${DB_PASSWORD:cyber}
+  jpa:
+    hibernate:
+      ddl-auto: update   # suffisant pour un PFA ; passer à Flyway en production
+
+ml:
+  url: ${ML_URL:http://localhost:8000}   # vide = désactive le score ML
